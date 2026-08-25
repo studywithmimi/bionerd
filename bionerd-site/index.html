@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- SETUP: replace YOUR_FORM_ID (4 occurrences in this file) with your real Formspree form ID before going live. -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bionerd — O-Level Biology, Explained Simply | by Maheen</title>
+<meta name="description" content="O-Level Biology explained simply by Maheen (9 A/A*s). Concept lessons, exam-focused notes, practice questions and free YouTube lessons — built to help you understand Biology, not memorize it.">
+<link rel="icon" type="image/png" href="assets/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  /* ---- page-specific: hero ---- */
+  .hero{padding:56px 0 30px; position:relative;}
+  .hero-grid{display:grid; grid-template-columns:1.05fr 0.95fr; gap:40px; align-items:center;}
+  @media (max-width:900px){ .hero-grid{grid-template-columns:1fr; text-align:center;} .hero-visual{order:-1;} }
+
+  .eyebrow{display:inline-flex; align-items:center; gap:8px; background:var(--sage-soft); color:var(--ink); font-size:0.78rem; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; padding:7px 14px; border-radius:100px; margin-bottom:22px;}
+  .eyebrow svg{width:13px; height:13px;}
+
+  .hero h1{font-size:clamp(2.3rem, 4.6vw, 3.5rem); font-weight:600; line-height:1.08; margin-bottom:20px;}
+  .hero h1 em{font-style:italic; font-weight:500; color:var(--lavender);}
+  .hero p.lede{font-size:1.1rem; color:var(--ink-soft); max-width:460px; margin-bottom:30px;}
+  @media (max-width:900px){ .hero p.lede{margin-left:auto; margin-right:auto;} }
+  .hero-actions{display:flex; gap:14px; flex-wrap:wrap;}
+  @media (max-width:900px){ .hero-actions{justify-content:center;} }
+  .hero-proof{display:flex; gap:26px; margin-top:38px; flex-wrap:wrap;}
+  @media (max-width:900px){ .hero-proof{justify-content:center;} }
+  .hero-proof .p-num{font-family:'Fraunces', serif; font-size:1.6rem; font-weight:600; color:var(--ink); line-height:1;}
+  .hero-proof .p-label{font-size:0.78rem; color:var(--ink-soft); margin-top:4px;}
+
+  .hero-visual{position:relative; display:flex; align-items:center; justify-content:center; min-height:380px;}
+  .hero-blob{position:absolute; border-radius:50%; filter:blur(40px); opacity:0.55;}
+  .blob-1{width:280px; height:280px; background:var(--lavender-soft); top:10%; left:8%;}
+  .blob-2{width:220px; height:220px; background:var(--pink-soft); bottom:6%; right:6%;}
+  .blob-3{width:180px; height:180px; background:var(--sky-soft); top:2%; right:16%;}
+  .hero-logo-wrap{position:relative; z-index:2; width:300px; height:300px; border-radius:50%; background:var(--paper); box-shadow:var(--shadow-lift); display:flex; align-items:center; justify-content:center; padding:18px;}
+  .hero-logo-wrap img{width:100%; height:100%; border-radius:50%; object-fit:cover;}
+  .float-chip{position:absolute; z-index:3; background:var(--paper); border-radius:16px; box-shadow:var(--shadow-soft); padding:10px 14px; display:flex; align-items:center; gap:8px; font-size:0.8rem; font-weight:600; animation:float 6.5s ease-in-out infinite;}
+  .float-chip svg{width:16px; height:16px;}
+  .chip-1{top:6%; left:0%; animation-delay:0s;}
+  .chip-2{bottom:10%; left:2%; animation-delay:-2.2s;}
+  .chip-3{top:14%; right:0%; animation-delay:-4s;}
+  @keyframes float{0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);}}
+  @media (prefers-reduced-motion: reduce){ .float-chip{animation:none;} }
+  @media (max-width:520px){ .hero-logo-wrap{width:230px; height:230px;} .float-chip{display:none;} }
+
+  /* ---- what students get ---- */
+  .get-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  @media (max-width:860px){ .get-grid{grid-template-columns:1fr 1fr;} }
+  @media (max-width:600px){ .get-grid{grid-template-columns:1fr;} }
+  .get-card .emoji{font-size:1.5rem;}
+
+  /* ---- notes preview ---- */
+  .notes-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  @media (max-width:860px){ .notes-grid{grid-template-columns:1fr;} }
+  .note-card{background:var(--paper); border:1px solid rgba(59,46,74,0.08); border-radius:var(--radius-md); overflow:hidden; transition:transform .3s ease, box-shadow .3s ease;}
+  .note-card:hover{transform:translateY(-5px); box-shadow:var(--shadow-soft);}
+  .note-preview{height:120px; display:flex; align-items:center; justify-content:center; position:relative;}
+  .note-preview svg{width:44px; height:44px;}
+  .note-body{padding:20px;}
+  .note-body h3{font-size:1rem; font-weight:600; margin-bottom:6px;}
+  .note-body p{font-size:0.86rem; color:var(--ink-soft); margin-bottom:16px;}
+  .note-footer{display:flex; align-items:center; justify-content:space-between;}
+  .note-price{font-family:'Fraunces', serif; font-weight:600; font-size:1.1rem;}
+  .soon-pill{background:var(--lavender-soft); color:var(--ink); font-size:0.72rem; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; padding:6px 12px; border-radius:100px;}
+
+  /* ---- youtube panel ---- */
+  .video-panel{background:var(--ink); border-radius:28px; padding:56px 48px; color:var(--cream); position:relative; overflow:hidden;}
+  .video-panel::before{content:'';position:absolute; top:-90px; right:-90px; width:280px; height:280px; border-radius:50%; background:radial-gradient(circle, rgba(178,157,220,0.4), transparent 70%);}
+  .video-panel::after{content:'';position:absolute; bottom:-70px; left:-40px; width:200px; height:200px; border-radius:50%; background:radial-gradient(circle, rgba(255,183,197,0.25), transparent 70%);}
+  .video-panel-inner{position:relative; z-index:1; display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center;}
+  @media (max-width:860px){ .video-panel-inner{grid-template-columns:1fr;} .video-panel{padding:40px 26px;} }
+  .video-panel h2{color:var(--cream);}
+  .video-panel p{color:rgba(250,249,243,0.75); margin-bottom:24px; max-width:420px; font-size:0.98rem;}
+  .video-thumb-list{display:flex; flex-direction:column; gap:11px;}
+  .video-thumb{display:flex; align-items:center; gap:13px; background:rgba(250,249,243,0.06); border:1px solid rgba(250,249,243,0.12); border-radius:14px; padding:11px 13px; transition:background .2s ease, transform .2s ease;}
+  .video-thumb:hover{background:rgba(250,249,243,0.12); transform:translateX(4px);}
+  .play-badge{width:36px; height:36px; border-radius:50%; background:var(--pink); display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+  .play-badge svg{width:13px; height:13px; margin-left:2px; color:var(--ink);}
+  .vt-title{font-size:0.9rem; font-weight:500; display:block;}
+  .vt-sub{font-size:0.76rem; color:rgba(250,249,243,0.55);}
+  .video-note{margin-top:16px; font-size:0.78rem; color:rgba(250,249,243,0.5);}
+
+  /* ---- tutoring ---- */
+  .tutor-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-bottom:56px;}
+  @media (max-width:860px){ .tutor-grid{grid-template-columns:1fr;} }
+  .tutor-card{background:var(--paper); border:1px solid rgba(59,46,74,0.08); border-radius:var(--radius-md); padding:26px;}
+  .tutor-card h3{font-size:1.05rem; margin-bottom:8px;}
+  .tutor-card p{color:var(--ink-soft); font-size:0.9rem;}
+
+  .contact-wrap{background:var(--paper); border:1px solid rgba(59,46,74,0.08); border-radius:var(--radius-lg); padding:40px; max-width:640px; margin:0 auto;}
+  .contact-wrap h3{font-size:1.3rem; margin-bottom:8px; text-align:center;}
+  .contact-wrap > p{text-align:center; color:var(--ink-soft); font-size:0.92rem; margin-bottom:28px;}
+  .form-row{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px;}
+  @media (max-width:560px){ .form-row{grid-template-columns:1fr;} }
+  .field label{display:block; font-size:0.82rem; font-weight:600; margin-bottom:6px;}
+  .field input, .field select, .field textarea{
+    width:100%; padding:12px 14px; border-radius:12px; border:1.5px solid rgba(59,46,74,0.15);
+    font-family:inherit; font-size:0.92rem; background:var(--cream); color:var(--ink);
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{outline:none; border-color:var(--lavender);}
+  .field{margin-bottom:14px;}
+  .field textarea{resize:vertical; min-height:90px;}
+  .contact-alt{text-align:center; margin-top:6px;}
+
+  /* ---- testimonials / reviews ---- */
+  .testi-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  @media (max-width:860px){ .testi-grid{grid-template-columns:1fr;} }
+  .testi-card{background:var(--paper); border:1px solid rgba(59,46,74,0.08); border-radius:var(--radius-md); padding:26px; position:relative;}
+  .testi-stars{display:flex; gap:3px; margin-bottom:14px; color:var(--pink); letter-spacing:2px;}
+  .testi-card blockquote{font-family:'Fraunces', serif; font-style:italic; font-size:1rem; color:var(--ink); margin-bottom:16px; line-height:1.5;}
+  .testi-who{display:flex; justify-content:space-between; align-items:center;}
+  .testi-name{font-size:0.86rem; font-weight:600; color:var(--ink-soft);}
+
+  .testi-empty{text-align:center; padding:38px 24px; max-width:480px; margin:0 auto 40px; color:var(--ink-soft);}
+  .testi-empty svg{width:30px; height:30px; margin:0 auto 12px; display:block;}
+  .testi-empty p{font-size:0.95rem;}
+
+  /* ---- star rating input ---- */
+  .star-rating{display:flex; flex-direction:row-reverse; justify-content:flex-end; gap:4px; width:fit-content;}
+  .star-rating input{position:absolute; opacity:0; width:1px; height:1px;}
+  .star-rating label{font-size:1.9rem; line-height:1; color:rgba(59,46,74,0.18); cursor:pointer; transition:color .15s ease; user-select:none;}
+  .star-rating label:hover, .star-rating label:hover ~ label,
+  .star-rating input:checked ~ label{color:var(--pink);}
+  .star-rating input:focus-visible + label{outline:2px solid var(--lavender); outline-offset:2px; border-radius:4px;}
+
+  /* ---- form status error state ---- */
+  .form-status.is-error{color:#C0392B;}
+
+  /* ---- footer email line ---- */
+  .footer-email{margin-top:10px;}
+  .footer-email a{color:var(--ink-soft); font-size:0.85rem; font-weight:500; transition:color .15s ease;}
+  .footer-email a:hover{color:var(--lavender);}
+
+  /* ---- resources ---- */
+  .res-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-bottom:44px;}
+  @media (max-width:860px){ .res-grid{grid-template-columns:1fr 1fr;} }
+  @media (max-width:600px){ .res-grid{grid-template-columns:1fr;} }
+  .res-card{background:var(--paper); border:1px solid rgba(59,46,74,0.08); border-radius:var(--radius-md); padding:22px; display:flex; flex-direction:column; gap:12px;}
+  .res-card h3{font-size:0.98rem; font-weight:600;}
+  .res-card p{font-size:0.86rem; color:var(--ink-soft); flex:1;}
+  .res-cta-panel{background:linear-gradient(135deg, var(--lavender-soft), var(--pink-soft)); border-radius:var(--radius-lg); padding:40px; text-align:center;}
+  .res-cta-panel h3{font-size:1.3rem; margin-bottom:8px;}
+  .res-cta-panel p{color:var(--ink-soft); max-width:460px; margin:0 auto 22px;}
+  .res-cta-form{display:flex; gap:10px; max-width:420px; margin:0 auto; flex-wrap:wrap; justify-content:center;}
+  .res-cta-form input{flex:1; min-width:200px; padding:13px 16px; border-radius:100px; border:1.5px solid rgba(59,46,74,0.15); font-family:inherit; font-size:0.9rem; background:var(--paper);}
+  .res-cta-form input:focus{outline:none; border-color:var(--lavender);}
+
+  /* ================= ADMIN: login modal ================= */
+  .admin-modal-overlay{position:fixed; inset:0; background:rgba(59,46,74,0.55); backdrop-filter:blur(3px); display:none; align-items:center; justify-content:center; z-index:9999; padding:20px;}
+  .admin-modal-overlay.open{display:flex;}
+  .admin-modal{background:var(--paper); border-radius:var(--radius-lg); padding:32px; max-width:380px; width:100%; box-shadow:var(--shadow-lift); position:relative;}
+  .admin-modal h3{font-size:1.2rem; margin-bottom:6px;}
+  .admin-modal p.modal-sub{color:var(--ink-soft); font-size:0.86rem; margin-bottom:20px;}
+  .admin-modal .field{margin-bottom:16px;}
+  .admin-modal-close{position:absolute; top:14px; right:14px; background:none; border:none; font-size:1.2rem; cursor:pointer; color:var(--ink-soft); line-height:1;}
+  .admin-error{color:#C0392B; font-size:0.84rem; margin-top:-8px; margin-bottom:12px; display:none;}
+  .admin-error.show{display:block;}
+
+  /* ================= ADMIN: control bar ================= */
+  .admin-bar{position:fixed; top:0; left:0; right:0; background:var(--ink); color:var(--cream); z-index:9998; padding:12px 20px; display:none; box-shadow:0 2px 12px rgba(0,0,0,0.25);}
+  .admin-bar.open{display:block;}
+  .admin-bar-inner{max-width:1200px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:center; gap:14px;}
+  .admin-bar-title{font-weight:700; font-size:0.85rem; letter-spacing:0.03em; white-space:nowrap;}
+  .admin-bar-fields{display:flex; flex-wrap:wrap; gap:10px; flex:1;}
+  .admin-bar-field{display:flex; align-items:center; gap:6px;}
+  .admin-bar-field label{font-size:0.72rem; color:rgba(250,249,243,0.65); white-space:nowrap;}
+  .admin-bar-field input{padding:7px 10px; border-radius:8px; border:1px solid rgba(250,249,243,0.25); background:rgba(250,249,243,0.08); color:var(--cream); font-size:0.8rem; width:190px; font-family:inherit;}
+  .admin-bar-field input:focus{outline:none; border-color:var(--pink);}
+  .admin-bar-actions{display:flex; align-items:center; gap:10px;}
+  .admin-bar-actions button{padding:7px 14px; border-radius:100px; border:none; font-size:0.78rem; font-weight:600; cursor:pointer; font-family:inherit;}
+  .admin-save-btn{background:var(--pink); color:var(--ink);}
+  .admin-logout-btn{background:transparent !important; color:var(--cream); border:1px solid rgba(250,249,243,0.3) !important;}
+  .admin-bar-saved{font-size:0.74rem; color:#A8CBA0; opacity:0; transition:opacity .3s ease;}
+  .admin-bar-saved.show{opacity:1;}
+  body.admin-bar-showing header{margin-top:58px;}
+  @media (max-width:900px){ .admin-bar-inner{flex-direction:column; align-items:stretch;} .admin-bar-field{flex-direction:column; align-items:flex-start;} .admin-bar-field input{width:100%;} body.admin-bar-showing header{margin-top:168px;} }
+
+  /* ================= ADMIN: footer button ================= */
+  .footer-bottom{flex-wrap:wrap; gap:12px;}
+  .footer-admin-btn{background:none; border:1.5px solid rgba(59,46,74,0.18); color:var(--ink-soft); font-size:0.78rem; font-weight:600; padding:7px 14px; border-radius:100px; cursor:pointer; font-family:inherit; transition:border-color .15s ease, color .15s ease;}
+  .footer-admin-btn:hover{border-color:var(--lavender); color:var(--ink);}
+  .footer-admin-btn.is-logged-in{background:var(--sage-soft); border-color:transparent; color:var(--ink);}
+
+  /* ================= ADMIN: review controls ================= */
+  .testi-card{position:relative;}
+  .testi-remove-btn{position:absolute; top:12px; right:12px; background:rgba(192,57,43,0.1); color:#C0392B; border:none; border-radius:100px; font-size:0.72rem; font-weight:600; padding:4px 10px; cursor:pointer; font-family:inherit; display:none;}
+  body.admin-active .testi-remove-btn{display:inline-flex; align-items:center; gap:3px;}
+  .testi-section-head{display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:14px; margin-bottom:8px;}
+  .add-review-btn{display:none; background:var(--lavender); color:#fff; border:none; padding:10px 18px; border-radius:100px; font-weight:600; font-size:0.85rem; cursor:pointer; font-family:inherit; white-space:nowrap;}
+  body.admin-active .add-review-btn{display:inline-flex; align-items:center; gap:6px;}
+
+  /* ================= Quick links (Google Form / Drive / WhatsApp) ================= */
+  .quick-links{display:flex; gap:12px; flex-wrap:wrap; margin-top:18px;}
+  @media (max-width:900px){ .quick-links{justify-content:center;} }
+  .quick-link-btn{display:inline-flex; align-items:center; gap:7px; padding:10px 18px; border-radius:100px; font-size:0.85rem; font-weight:600; text-decoration:none; border:1.5px solid rgba(59,46,74,0.15); color:var(--ink); transition:transform .2s ease, box-shadow .2s ease; background:var(--paper);}
+  .quick-link-btn:hover{transform:translateY(-2px); box-shadow:var(--shadow-soft);}
+
+  /* ================= Floating WhatsApp button ================= */
+  .wa-float-btn{position:fixed; bottom:22px; right:22px; width:56px; height:56px; border-radius:50%; background:#25D366; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(0,0,0,0.25); z-index:500; transition:transform .2s ease;}
+  .wa-float-btn:hover{transform:scale(1.08);}
+  .wa-float-btn svg{width:28px; height:28px;}
+  @media (max-width:600px){ .wa-float-btn{width:50px; height:50px; bottom:16px; right:16px;} }
+</style>
+</head>
+<body>
+
+<!-- ================= ADMIN CONTROL BAR (visible after login) ================= -->
+<div class="admin-bar" id="adminBar">
+  <div class="admin-bar-inner">
+    <span class="admin-bar-title">🔑 ADMIN</span>
+    <div class="admin-bar-fields">
+      <div class="admin-bar-field">
+        <label for="cfgGoogleForm">Google Form URL</label>
+        <input type="url" id="cfgGoogleForm" placeholder="https://forms.google.com/...">
+      </div>
+      <div class="admin-bar-field">
+        <label for="cfgGoogleDrive">Google Drive URL</label>
+        <input type="url" id="cfgGoogleDrive" placeholder="https://drive.google.com/...">
+      </div>
+      <div class="admin-bar-field">
+        <label for="cfgWhatsapp">WhatsApp Number</label>
+        <input type="text" id="cfgWhatsapp" placeholder="923475344664">
+      </div>
+    </div>
+    <div class="admin-bar-actions">
+      <span class="admin-bar-saved" id="adminSavedMsg">Saved ✓</span>
+      <button type="button" class="admin-save-btn" id="adminSaveBtn">Save</button>
+      <button type="button" class="admin-logout-btn" id="adminLogoutBtn">Log out</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= ADMIN LOGIN MODAL ================= -->
+<div class="admin-modal-overlay" id="adminLoginOverlay">
+  <div class="admin-modal">
+    <button type="button" class="admin-modal-close" id="adminLoginClose" aria-label="Close">✕</button>
+    <h3>🔑 Admin Login</h3>
+    <p class="modal-sub">Enter the admin password to manage this site.</p>
+    <div class="field">
+      <label for="adminPasswordInput">Password</label>
+      <input type="password" id="adminPasswordInput" autocomplete="off">
+    </div>
+    <p class="admin-error" id="adminLoginError">Incorrect password — try again.</p>
+    <button type="button" class="btn btn-primary btn-block" id="adminLoginSubmit">Log In</button>
+  </div>
+</div>
+
+<!-- ================= ADD REVIEW MODAL (admin only) ================= -->
+<div class="admin-modal-overlay" id="addReviewOverlay">
+  <div class="admin-modal add-review-modal">
+    <button type="button" class="admin-modal-close" id="addReviewClose" aria-label="Close">✕</button>
+    <h3>+ Add Review</h3>
+    <p class="modal-sub">Feature a student testimonial on the site.</p>
+    <div class="field">
+      <label for="arName">Student Name</label>
+      <input type="text" id="arName" placeholder="e.g. Sara A.">
+    </div>
+    <div class="field">
+      <label>Rating</label>
+      <div class="star-rating" role="radiogroup" aria-label="Rating out of 5">
+        <input type="radio" id="arStar5" name="arRating" value="5"><label for="arStar5" aria-label="5 stars">★</label>
+        <input type="radio" id="arStar4" name="arRating" value="4"><label for="arStar4" aria-label="4 stars">★</label>
+        <input type="radio" id="arStar3" name="arRating" value="3"><label for="arStar3" aria-label="3 stars">★</label>
+        <input type="radio" id="arStar2" name="arRating" value="2"><label for="arStar2" aria-label="2 stars">★</label>
+        <input type="radio" id="arStar1" name="arRating" value="1"><label for="arStar1" aria-label="1 star">★</label>
+      </div>
+    </div>
+    <div class="field">
+      <label for="arText">Testimonial Text</label>
+      <textarea id="arText" placeholder="What did they say about studying with Bionerd?"></textarea>
+    </div>
+    <p class="admin-error" id="addReviewError">Please fill in the name, review text, and a rating.</p>
+    <button type="button" class="btn btn-primary btn-block" id="addReviewSubmit">Add Review</button>
+  </div>
+</div>
+
+<!-- ================= FLOATING WHATSAPP BUTTON ================= -->
+<a href="#" target="_blank" rel="noopener" class="wa-float-btn" data-whatsapp-link aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 32 32" fill="#fff"><path d="M16.02 3C9.4 3 4 8.4 4 15.02c0 2.5.73 4.83 2 6.8L4 29l7.36-2.06c1.87 1 4.02 1.57 6.66 1.57 6.63 0 12.02-5.4 12.02-12.02C29.99 8.4 22.66 3 16.02 3zm0 21.87c-2.13 0-4.1-.58-5.8-1.6l-.41-.24-4.36 1.22 1.24-4.25-.27-.44a9.86 9.86 0 0 1-1.55-5.34c0-5.46 4.44-9.9 9.9-9.9 5.45 0 9.9 4.44 9.9 9.9s-4.45 9.9-9.9 9.9zm5.44-7.4c-.3-.15-1.77-.87-2.05-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.24-.46-2.36-1.47-.87-.78-1.46-1.74-1.63-2.04-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5-.17 0-.37-.02-.57-.02s-.52.07-.8.37c-.27.3-1.05 1.02-1.05 2.5s1.07 2.9 1.22 3.1c.15.2 2.1 3.22 5.1 4.5.71.31 1.27.49 1.7.63.72.23 1.36.2 1.88.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35z"/></svg>
+</a>
+
+<header>
+  <nav>
+    <a class="logo" href="index.html">
+      <img src="assets/logo.png" alt="Bionerd logo">
+      Bionerd
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="#lessons">Lessons</a>
+      <a href="notes.html">Notes</a>
+      <a href="#resources">Resources</a>
+      <a href="#about">About</a>
+      <a href="#youtube">YouTube</a>
+      <a href="#tutoring">Tutoring</a>
+    </div>
+    <div class="nav-right">
+      <a class="nav-cta" href="#lessons">Start Learning</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="#lessons">Lessons</a>
+    <a href="notes.html">Notes</a>
+    <a href="#resources">Resources</a>
+    <a href="#about">About</a>
+    <a href="#youtube">YouTube</a>
+    <a href="#tutoring">Tutoring</a>
+    <a class="nav-cta" href="#lessons">Start Learning</a>
+  </div>
+</header>
+
+<main>
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy reveal">
+        <span class="eyebrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>
+          O-Level Biology, from a student who's been there
+        </span>
+        <h1>Understand Biology.<br><em>Master</em> the exam.</h1>
+        <p class="lede">O-Level Biology, explained simply — with clear lessons, exam-focused notes, and practical strategies designed by a student who's been through it.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#lessons">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            Start Learning
+          </a>
+          <a class="btn btn-secondary" href="notes.html">Explore Notes</a>
+        </div>
+        <div class="quick-links">
+          <a class="quick-link-btn" href="#" target="_blank" rel="noopener" data-google-form-link>📄 Google Form</a>
+          <a class="quick-link-btn" href="#" target="_blank" rel="noopener" data-google-drive-link>📁 Resource Drive</a>
+          <a class="quick-link-btn" href="#" target="_blank" rel="noopener" data-whatsapp-link>💬 WhatsApp</a>
+        </div>
+        <div class="hero-proof">
+          <div><div class="p-num">9</div><div class="p-label">A/A*s at O-Level</div></div>
+          <div><div class="p-num">16</div><div class="p-label">topics covered</div></div>
+          <div><div class="p-num">100%</div><div class="p-label">original content</div></div>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal">
+        <div class="hero-blob blob-1"></div>
+        <div class="hero-blob blob-2"></div>
+        <div class="hero-blob blob-3"></div>
+        <div class="float-chip chip-1"><svg viewBox="0 0 24 24" fill="none" stroke="#A8CBA0" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Concept-first</div>
+        <div class="float-chip chip-2"><svg viewBox="0 0 24 24" fill="none" stroke="#FFB7C5" stroke-width="2.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg> Exam-focused</div>
+        <div class="float-chip chip-3"><svg viewBox="0 0 24 24" fill="none" stroke="#B29DDC" stroke-width="2.5"><path d="M8 5v14l11-7z"/></svg> Free on YouTube</div>
+        <div class="hero-logo-wrap">
+          <img src="assets/logo.png" alt="Bionerd — O-Level Biology illustrated logo featuring a DNA helix, leaf, microscope and flask">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WHAT STUDENTS GET ================= -->
+  <section class="section" id="lessons">
+    <div class="container">
+      <div class="section-label reveal"><span class="num">01</span><span class="line"></span><span class="tag">What you get</span></div>
+      <h2 class="reveal">Everything built around one question</h2>
+      <p class="section-intro reveal">What does the examiner actually want to see? Every lesson, note and tip here is built backward from that.</p>
+
+      <div class="get-grid reveal">
+        <div class="card get-card"><div class="card-icon icon-lavender"><span class="emoji">🧬</span></div><h3>Concept Lessons</h3><p>Clear explanations of difficult O-Level Biology topics.</p></div>
+        <div class="card get-card"><div class="card-icon icon-sage"><span class="emoji">📚</span></div><h3>Exam-Focused Notes</h3><p>Concise notes designed around what students actually need to know.</p></div>
+        <div class="card get-card"><div class="card-icon icon-pink"><span class="emoji">📝</span></div><h3>Practice Questions</h3><p>Original practice questions to build exam confidence.</p></div>
+        <div class="card get-card"><div class="card-icon icon-sky"><span class="emoji">🔬</span></div><h3>Practical Skills</h3><p>Help with experimental planning, variables, graphs, data analysis and evaluation.</p></div>
+        <div class="card get-card"><div class="card-icon icon-lavender"><span class="emoji">🎥</span></div><h3>Video Lessons</h3><p>Short, engaging Biology lessons for students who prefer learning visually.</p></div>
+        <div class="card get-card"><div class="card-icon icon-pink"><span class="emoji">💡</span></div><h3>Exam Tips</h3><p>Strategies for answering questions effectively and avoiding common mistakes.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= NOTES PREVIEW ================= -->
+  <section class="section" id="notes-preview">
+    <div class="container">
+      <div class="section-head-row reveal">
+        <div>
+          <div class="section-label"><span class="num">02</span><span class="line"></span><span class="tag">Notes store</span></div>
+          <h2>Original notes, built for the exam</h2>
+        </div>
+        <a class="btn btn-secondary" href="notes.html">Browse all notes →</a>
+      </div>
+      <p class="section-intro reveal">A growing library of original, exam-focused notes and practice packs — designed to be bought once and used all revision season.</p>
+
+      <div class="notes-grid reveal">
+        <div class="note-card">
+          <div class="note-preview" style="background:var(--sage-soft);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2"/></svg>
+          </div>
+          <div class="note-body">
+            <h3>Cell Biology — Complete Notes</h3>
+            <p>Every cell structure and process, condensed into what's actually examined.</p>
+            <div class="note-footer"><span class="note-price">Preview</span><span class="soon-pill">Coming soon</span></div>
+          </div>
+        </div>
+        <div class="note-card">
+          <div class="note-preview" style="background:var(--pink-soft);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="1.6"><path d="M9 3v4M15 3v4M4 8h16M6 8v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"/></svg>
+          </div>
+          <div class="note-body">
+            <h3>Enzymes — Exam Practice Pack</h3>
+            <p>Original practice questions on enzyme action, with full worked answers.</p>
+            <div class="note-footer"><span class="note-price">Preview</span><span class="soon-pill">Coming soon</span></div>
+          </div>
+        </div>
+        <div class="note-card">
+          <div class="note-preview" style="background:var(--lavender-soft);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="1.6"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+          </div>
+          <div class="note-body">
+            <h3>Full Biology Notes Bundle</h3>
+            <p>All 16 topics in one bundle — the complete revision set.</p>
+            <div class="note-footer"><span class="note-price">Preview</span><span class="soon-pill">Coming soon</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-label reveal"><span class="num">03</span><span class="line"></span><span class="tag">Meet your teacher</span></div>
+      <div class="about-grid reveal" style="display:grid; grid-template-columns:0.8fr 1.2fr; gap:56px; align-items:center;">
+        <div class="hero-logo-wrap" style="width:100%; height:auto; aspect-ratio:1/1; margin:0 auto;">
+          <img src="assets/logo.png" alt="Bionerd logo">
+        </div>
+        <div>
+          <h2 style="margin-bottom:18px;">Hi, I'm Maheen 🧬</h2>
+          <p style="color:var(--ink-soft); margin-bottom:14px; font-size:1.02rem;">I'm an O/A-Level student passionate about Biology and teaching. After achieving 9 A/A*s in O-Levels, I wanted to create a space where students can understand Biology instead of simply memorizing it.</p>
+          <p style="color:var(--ink-soft); margin-bottom:22px; font-size:1.02rem;">Through clear explanations, exam-focused notes, and practical tips, I aim to make O-Level Biology simpler, smarter, and less stressful.</p>
+          <span style="font-family:'Fraunces',serif; font-style:italic; font-size:1.1rem; border-bottom:2px solid var(--pink); padding-bottom:4px;">Understand Biology. Master the exam.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <style>
+    @media (max-width:820px){ #about .about-grid{grid-template-columns:1fr !important; text-align:center;} #about .hero-logo-wrap{max-width:220px;} }
+  </style>
+
+  <!-- ================= YOUTUBE ================= -->
+  <section class="section section-tight" id="youtube">
+    <div class="container">
+      <div class="video-panel reveal">
+        <div class="video-panel-inner">
+          <div>
+            <div class="section-label" style="margin-bottom:14px;"><span class="tag" style="color:rgba(250,249,243,0.6);">Free on YouTube</span></div>
+            <h2>Bionerd</h2>
+            <p>Free O-Level Biology lessons, filmed and posted every week — the same clear teaching style, no paywall.</p>
+            <a class="btn btn-pink" href="https://www.youtube.com/@Bionerd-biology" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              Watch on YouTube
+            </a>
+          </div>
+          <div>
+            <div class="video-thumb-list">
+              <a class="video-thumb" href="https://www.youtube.com/@Bionerd-biology" target="_blank" rel="noopener">
+                <span class="play-badge"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                <span><span class="vt-title">Cell Structure, Made Visual</span><span class="vt-sub">Cell Biology</span></span>
+              </a>
+              <a class="video-thumb" href="https://www.youtube.com/@Bionerd-biology" target="_blank" rel="noopener">
+                <span class="play-badge"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                <span><span class="vt-title">Enzymes — Why Exam Questions Trip You Up</span><span class="vt-sub">Enzymes</span></span>
+              </a>
+              <a class="video-thumb" href="https://www.youtube.com/@Bionerd-biology" target="_blank" rel="noopener">
+                <span class="play-badge"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                <span><span class="vt-title">Photosynthesis, Start to Finish</span><span class="vt-sub">Plant Nutrition</span></span>
+              </a>
+            </div>
+            <p class="video-note">Preview titles — swap in your real uploads any time.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TUTORING ================= -->
+  <section class="section" id="tutoring">
+    <div class="container">
+      <div class="section-label reveal"><span class="num">04</span><span class="line"></span><span class="tag">1:1 &amp; group help</span></div>
+      <h2 class="reveal">Need more help?</h2>
+      <p class="section-intro reveal">Sometimes a video isn't enough. Book time for focused, direct support.</p>
+
+      <div class="tutor-grid reveal">
+        <div class="tutor-card"><h3>One-to-One Tutoring</h3><p>Fully personalized sessions built around exactly what you're stuck on.</p></div>
+        <div class="tutor-card"><h3>Small-Group Classes</h3><p>Learn alongside a few other students — same clarity, shared cost.</p></div>
+        <div class="tutor-card"><h3>Topic-Based Revision</h3><p>Single-session, deep dives on the one topic that's worrying you most.</p></div>
+      </div>
+
+      <div class="contact-wrap reveal" id="contactForm">
+        <h3>Book a Class</h3>
+        <p>Tell me a bit about what you need — I'll get back to you.</p>
+        <form id="tutorForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+          <div class="form-row">
+            <div class="field"><label for="tf-name">Name</label><input id="tf-name" name="name" type="text" required></div>
+            <div class="field"><label for="tf-email">Email</label><input id="tf-email" name="email" type="email" required></div>
+          </div>
+          <div class="field">
+            <label for="tf-format">I'm interested in</label>
+            <select id="tf-format" name="interest">
+              <option>One-to-One Tutoring</option>
+              <option>Small-Group Classes</option>
+              <option>Topic-Based Revision</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
+          <div class="field"><label for="tf-msg">Message</label><textarea id="tf-msg" name="message" placeholder="Which topic(s), and roughly when works for you?"></textarea></div>
+          <input type="hidden" name="_subject" value="New booking request — Bionerd">
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none">
+          <button type="submit" class="btn btn-primary btn-block">Send Request</button>
+          <p class="form-status" id="tutorStatus"></p>
+        </form>
+        <p class="contact-alt form-note">Or email me directly at <a href="mailto:studywithmimi00@gmail.com" style="color:var(--lavender); font-weight:600;">studywithmimi00@gmail.com</a>, or message on <a href="https://www.youtube.com/@Bionerd-biology" target="_blank" rel="noopener" style="color:var(--lavender); font-weight:600;">YouTube</a> or <a href="https://www.instagram.com/bionerd_biology/" target="_blank" rel="noopener" style="color:var(--lavender); font-weight:600;">Instagram</a>.</p>
+        <div class="quick-links" style="justify-content:center;">
+          <a class="quick-link-btn" href="#" target="_blank" rel="noopener" data-google-form-link>📄 Prefer a Google Form? Fill it here</a>
+          <a class="quick-link-btn" href="#" target="_blank" rel="noopener" data-whatsapp-link>💬 Or message on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= REVIEWS ================= -->
+  <section class="section" id="testimonials">
+    <div class="container">
+      <div class="testi-section-head reveal">
+        <div>
+          <div class="section-label"><span class="num">05</span><span class="line"></span><span class="tag">What students say</span></div>
+          <h2>Reviews</h2>
+        </div>
+        <button type="button" class="add-review-btn" id="addReviewBtn">+ Add Review</button>
+      </div>
+      <p class="section-intro reveal">Real feedback from real students — write the first one below.</p>
+
+      <div id="testiContainer" class="reveal">
+        <div class="testi-empty">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--lavender)" stroke-width="1.6"><path d="M12 17.75l-6.16 3.24 1.18-6.88L2 9.24l6.92-1L12 2l3.08 6.24 6.92 1-5.02 4.87 1.18 6.88z"/></svg>
+          <p>No reviews yet — be the first to share what studying with Bionerd was like.</p>
+        </div>
+      </div>
+
+      <div class="contact-wrap reveal">
+        <h3>Write a Review</h3>
+        <p>Studied with Bionerd? Let others know what it was like.</p>
+        <form id="reviewForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+          <div class="field">
+            <label>Your rating</label>
+            <div class="star-rating" role="radiogroup" aria-label="Rating out of 5">
+              <input type="radio" id="star5" name="rating" value="5" required><label for="star5" aria-label="5 stars">★</label>
+              <input type="radio" id="star4" name="rating" value="4"><label for="star4" aria-label="4 stars">★</label>
+              <input type="radio" id="star3" name="rating" value="3"><label for="star3" aria-label="3 stars">★</label>
+              <input type="radio" id="star2" name="rating" value="2"><label for="star2" aria-label="2 stars">★</label>
+              <input type="radio" id="star1" name="rating" value="1"><label for="star1" aria-label="1 star">★</label>
+            </div>
+          </div>
+          <div class="field"><label for="rv-name">Name</label><input id="rv-name" name="name" type="text" required></div>
+          <div class="field"><label for="rv-text">Your review</label><textarea id="rv-text" name="review" required placeholder="What was your experience like?"></textarea></div>
+          <input type="hidden" name="_subject" value="New review — Bionerd">
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none">
+          <button type="submit" class="btn btn-primary btn-block">Submit Review</button>
+          <p class="form-status" id="reviewStatus"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FREE RESOURCES ================= -->
+  <section class="section" id="resources">
+    <div class="container">
+      <div class="section-label reveal"><span class="num">06</span><span class="line"></span><span class="tag">Free resources</span></div>
+      <h2 class="reveal">Start with these, on the house</h2>
+      <p class="section-intro reveal">No cost, no catch — just useful things to keep your revision organized.</p>
+
+      <div class="res-grid reveal">
+        <div class="res-card"><h3>📋 Biology Topic Checklist</h3><p>Every syllabus topic in one printable list, so nothing slips through.</p><span class="soon-pill" style="align-self:flex-start;">Coming soon</span></div>
+        <div class="res-card"><h3>🗓️ Revision Planner</h3><p>A simple weekly template to pace your revision without burning out.</p><span class="soon-pill" style="align-self:flex-start;">Coming soon</span></div>
+        <div class="res-card"><h3>🧾 Formula &amp; Fact Sheet</h3><p>The key facts and formulae worth having memorized cold.</p><span class="soon-pill" style="align-self:flex-start;">Coming soon</span></div>
+        <div class="res-card"><h3>📝 Sample Notes</h3><p>A free sample from the notes store, so you know what you're getting.</p><span class="soon-pill" style="align-self:flex-start;">Coming soon</span></div>
+        <div class="res-card"><h3>✅ Exam Preparation Guide</h3><p>How to structure the weeks before your exam for the best results.</p><span class="soon-pill" style="align-self:flex-start;">Coming soon</span></div>
+        <div class="res-card" style="background:var(--sage-soft); border:none; justify-content:center; align-items:flex-start;">
+          <h3>More on the way</h3>
+          <p>New free resources are added regularly — the newsletter below is the easiest way to hear first.</p>
+        </div>
+      </div>
+
+      <div class="res-cta-panel">
+        <h3>Get Free Resources</h3>
+        <p>Drop your email and be the first to know when these go live.</p>
+        <form class="res-cta-form" id="resourceForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+          <input type="email" name="email" placeholder="you@email.com" required aria-label="Email address">
+          <input type="hidden" name="_subject" value="New newsletter signup — Bionerd">
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none">
+          <button type="submit" class="btn btn-primary">Get Free Resources</button>
+        </form>
+        <p class="form-status" id="resourceStatus" style="margin-top:14px;"></p>
+        <a class="quick-link-btn" href="#" target="_blank" rel="noopener" data-google-drive-link style="margin-top:16px;">📁 Browse the Resource Drive</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-top">
+    <div class="footer-brand">
+      <a class="logo" href="index.html"><img src="assets/logo.png" alt="Bionerd logo">Bionerd</a>
+      <p>O-Level Biology, explained simply — by a student who's been through it.</p>
+      <p class="footer-email"><a href="mailto:studywithmimi00@gmail.com">studywithmimi00@gmail.com</a></p>
+      <div class="footer-social">
+        <a href="https://www.youtube.com/@Bionerd-biology" target="_blank" rel="noopener" aria-label="Bionerd on YouTube">
+          <svg viewBox="0 0 24 24" fill="var(--ink)"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.5V8.5L15.8 12l-6.2 3.5Z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/bionerd_biology/" target="_blank" rel="noopener" aria-label="Bionerd on Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="var(--ink)" stroke="none"/></svg>
+        </a>
+        <a href="mailto:studywithmimi00@gmail.com" aria-label="Email Bionerd">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="1.8"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M3 6.5l9 6.5 9-6.5"/></svg>
+        </a>
+      </div>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="#lessons">Lessons</a></li>
+        <li><a href="notes.html">Notes</a></li>
+        <li><a href="#resources">Resources</a></li>
+        <li><a href="#tutoring">Tutoring</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>About</h4>
+      <ul>
+        <li><a href="#about">Meet Maheen</a></li>
+        <li><a href="#youtube">YouTube</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+      </ul>
+    </div>
+    <div class="footer-newsletter">
+      <h4 style="margin-bottom:8px;">Stay updated</h4>
+      <p>New lessons, notes and free resources — straight to your inbox.</p>
+      <form class="footer-form" id="footerForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <input type="email" name="email" placeholder="you@email.com" required aria-label="Email address">
+        <input type="hidden" name="_subject" value="New newsletter signup — Bionerd">
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none">
+        <button type="submit">Join</button>
+      </form>
+      <p class="form-status" id="footerStatus"></p>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© 2026 Bionerd — Maheen. All original content.</span>
+    <span>Made for O-Level Biology students, by one.</span>
+    <button type="button" class="footer-admin-btn" id="adminFooterBtn">🔑 Admin</button>
+  </div>
+</footer>
+
+<script>
+  // reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting){ e.target.classList.add('is-visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // mobile menu toggle
+  const navToggle = document.getElementById('navToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  navToggle.addEventListener('click', () => {
+    const open = mobileMenu.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open);
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    mobileMenu.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+  }));
+
+  // live form handlers — submits to Formspree, shows an inline status message, no page reload
+  function wireFormspreeForm(formId, statusId, successMessage){
+    const form = document.getElementById(formId);
+    const status = document.getElementById(statusId);
+    if(!form) return;
+    const fallbackError = "Something went wrong — please try again, or email me directly.";
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const submitBtn = form.querySelector('button[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
+      if (status) status.classList.remove('show', 'is-error');
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        });
+        if (response.ok) {
+          if (status) { status.textContent = successMessage; status.classList.add('show'); }
+          form.reset();
+        } else {
+          const result = await response.json().catch(() => null);
+          const message = (result && result.errors)
+            ? result.errors.map(err => err.message).join(', ')
+            : fallbackError;
+          if (status) { status.textContent = message; status.classList.add('show', 'is-error'); }
+        }
+      } catch (err) {
+        if (status) { status.textContent = fallbackError; status.classList.add('show', 'is-error'); }
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    });
+  }
+  wireFormspreeForm('tutorForm', 'tutorStatus', "Thanks! I've got your request and will get back to you soon. 🧬");
+  wireFormspreeForm('reviewForm', 'reviewStatus', "Thanks for your review! I'll take a look and add it to the site soon. 🧬");
+  wireFormspreeForm('resourceForm', 'resourceStatus', "You're on the list! Free resources land in your inbox as soon as they're ready. 🧬");
+  wireFormspreeForm('footerForm', 'footerStatus', "Thanks for joining! 🧬");
+</script>
+
+<script>
+  /* ================= ADMIN PANEL, SITE CONFIG & REVIEWS ================= */
+  /* NOTE: this is a static site with no backend/database. Config and reviews
+     saved below live in THIS BROWSER's localStorage only — they will not
+     appear for other visitors unless the same changes are re-applied on
+     the browser that publishes the live site, or a backend is added. */
+  (function () {
+    const ADMIN_PASSWORD = 'bionerd-o-level-786';
+    const CONFIG_KEY = 'bionerdConfig';
+    const REVIEWS_KEY = 'bionerdReviews';
+    const SESSION_KEY = 'bionerdAdminSession';
+
+    const defaultConfig = {
+      googleFormUrl: 'https://forms.google.com/',
+      googleDriveUrl: 'https://drive.google.com/',
+      whatsappNumber: '923475344664'
+    };
+
+    function loadConfig() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(CONFIG_KEY));
+        return saved ? Object.assign({}, defaultConfig, saved) : Object.assign({}, defaultConfig);
+      } catch (e) { return Object.assign({}, defaultConfig); }
+    }
+    function saveConfig(cfg) { localStorage.setItem(CONFIG_KEY, JSON.stringify(cfg)); }
+
+    function loadReviews() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(REVIEWS_KEY));
+        return Array.isArray(saved) ? saved : [];
+      } catch (e) { return []; }
+    }
+    function saveReviews(list) { localStorage.setItem(REVIEWS_KEY, JSON.stringify(list)); }
+
+    function isAdmin() { return sessionStorage.getItem(SESSION_KEY) === 'true'; }
+
+    let config = loadConfig();
+    let reviews = loadReviews();
+
+    /* ---- push config values into every button on the page ---- */
+    function applyConfigToButtons() {
+      document.querySelectorAll('[data-google-form-link]').forEach(el => { el.href = config.googleFormUrl || '#'; });
+      document.querySelectorAll('[data-google-drive-link]').forEach(el => { el.href = config.googleDriveUrl || '#'; });
+      const digits = (config.whatsappNumber || '').replace(/[^0-9]/g, '');
+      document.querySelectorAll('[data-whatsapp-link]').forEach(el => { el.href = digits ? `https://wa.me/${digits}` : '#'; });
+    }
+
+    /* ---- admin bar ---- */
+    const cfgGoogleForm = document.getElementById('cfgGoogleForm');
+    const cfgGoogleDrive = document.getElementById('cfgGoogleDrive');
+    const cfgWhatsapp = document.getElementById('cfgWhatsapp');
+    const adminBar = document.getElementById('adminBar');
+    const adminSavedMsg = document.getElementById('adminSavedMsg');
+
+    function populateAdminBarFields() {
+      cfgGoogleForm.value = config.googleFormUrl || '';
+      cfgGoogleDrive.value = config.googleDriveUrl || '';
+      cfgWhatsapp.value = config.whatsappNumber || '';
+    }
+
+    document.getElementById('adminSaveBtn').addEventListener('click', () => {
+      config = {
+        googleFormUrl: cfgGoogleForm.value.trim() || defaultConfig.googleFormUrl,
+        googleDriveUrl: cfgGoogleDrive.value.trim() || defaultConfig.googleDriveUrl,
+        whatsappNumber: cfgWhatsapp.value.trim() || defaultConfig.whatsappNumber
+      };
+      saveConfig(config);
+      applyConfigToButtons();
+      adminSavedMsg.classList.add('show');
+      setTimeout(() => adminSavedMsg.classList.remove('show'), 1800);
+    });
+
+    /* ---- login / logout ---- */
+    const adminFooterBtn = document.getElementById('adminFooterBtn');
+    const adminLoginOverlay = document.getElementById('adminLoginOverlay');
+    const adminPasswordInput = document.getElementById('adminPasswordInput');
+    const adminLoginError = document.getElementById('adminLoginError');
+
+    function setAdminUI(loggedIn) {
+      document.body.classList.toggle('admin-active', loggedIn);
+      document.body.classList.toggle('admin-bar-showing', loggedIn);
+      adminBar.classList.toggle('open', loggedIn);
+      adminFooterBtn.textContent = loggedIn ? '🔑 Admin (logged in) — Log out' : '🔑 Admin';
+      adminFooterBtn.classList.toggle('is-logged-in', loggedIn);
+      if (loggedIn) populateAdminBarFields();
+      renderReviews();
+    }
+
+    adminFooterBtn.addEventListener('click', () => {
+      if (isAdmin()) {
+        sessionStorage.removeItem(SESSION_KEY);
+        setAdminUI(false);
+      } else {
+        adminPasswordInput.value = '';
+        adminLoginError.classList.remove('show');
+        adminLoginOverlay.classList.add('open');
+        setTimeout(() => adminPasswordInput.focus(), 50);
+      }
+    });
+    document.getElementById('adminLoginClose').addEventListener('click', () => adminLoginOverlay.classList.remove('open'));
+    adminLoginOverlay.addEventListener('click', (e) => { if (e.target === adminLoginOverlay) adminLoginOverlay.classList.remove('open'); });
+
+    function attemptLogin() {
+      if (adminPasswordInput.value === ADMIN_PASSWORD) {
+        sessionStorage.setItem(SESSION_KEY, 'true');
+        adminLoginOverlay.classList.remove('open');
+        setAdminUI(true);
+      } else {
+        adminLoginError.classList.add('show');
+      }
+    }
+    document.getElementById('adminLoginSubmit').addEventListener('click', attemptLogin);
+    adminPasswordInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') attemptLogin(); });
+    document.getElementById('adminLogoutBtn').addEventListener('click', () => {
+      sessionStorage.removeItem(SESSION_KEY);
+      setAdminUI(false);
+    });
+
+    /* ---- reviews: render ---- */
+    const testiContainer = document.getElementById('testiContainer');
+    function starString(n) { n = Math.max(0, Math.min(5, Number(n) || 0)); return '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n); }
+    function escapeHtml(str) { const d = document.createElement('div'); d.textContent = str == null ? '' : str; return d.innerHTML; }
+
+    function renderReviews() {
+      testiContainer.innerHTML = '';
+      if (!reviews.length) {
+        testiContainer.innerHTML = `
+          <div class="testi-empty">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--lavender)" stroke-width="1.6"><path d="M12 17.75l-6.16 3.24 1.18-6.88L2 9.24l6.92-1L12 2l3.08 6.24 6.92 1-5.02 4.87 1.18 6.88z"/></svg>
+            <p>No reviews yet — be the first to share what studying with Bionerd was like.</p>
+          </div>`;
+        return;
+      }
+      const grid = document.createElement('div');
+      grid.className = 'testi-grid';
+      reviews.forEach(r => {
+        const card = document.createElement('div');
+        card.className = 'testi-card';
+        card.innerHTML = `
+          <button type="button" class="testi-remove-btn" data-remove-id="${r.id}">❌ Remove</button>
+          <div class="testi-stars">${starString(r.rating)}</div>
+          <blockquote>"${escapeHtml(r.text)}"</blockquote>
+          <div class="testi-who"><span class="testi-name">${escapeHtml(r.name)}</span></div>`;
+        grid.appendChild(card);
+      });
+      testiContainer.appendChild(grid);
+      testiContainer.querySelectorAll('[data-remove-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (!isAdmin()) return;
+          const id = btn.getAttribute('data-remove-id');
+          reviews = reviews.filter(r => String(r.id) !== id);
+          saveReviews(reviews);
+          renderReviews();
+        });
+      });
+    }
+
+    /* ---- add review modal ---- */
+    const addReviewOverlay = document.getElementById('addReviewOverlay');
+    const addReviewBtn = document.getElementById('addReviewBtn');
+    const arName = document.getElementById('arName');
+    const arText = document.getElementById('arText');
+    const addReviewError = document.getElementById('addReviewError');
+
+    addReviewBtn.addEventListener('click', () => {
+      arName.value = '';
+      arText.value = '';
+      document.querySelectorAll('input[name="arRating"]').forEach(r => { r.checked = false; });
+      addReviewError.classList.remove('show');
+      addReviewOverlay.classList.add('open');
+    });
+    document.getElementById('addReviewClose').addEventListener('click', () => addReviewOverlay.classList.remove('open'));
+    addReviewOverlay.addEventListener('click', (e) => { if (e.target === addReviewOverlay) addReviewOverlay.classList.remove('open'); });
+
+    document.getElementById('addReviewSubmit').addEventListener('click', () => {
+      const checkedRating = document.querySelector('input[name="arRating"]:checked');
+      const name = arName.value.trim();
+      const text = arText.value.trim();
+      if (!name || !text || !checkedRating) {
+        addReviewError.classList.add('show');
+        return;
+      }
+      reviews.unshift({ id: Date.now(), name, rating: Number(checkedRating.value), text });
+      saveReviews(reviews);
+      renderReviews();
+      addReviewOverlay.classList.remove('open');
+    });
+
+    /* ---- init ---- */
+    applyConfigToButtons();
+    setAdminUI(isAdmin());
+  })();
+</script>
+
+</body>
+</html>
