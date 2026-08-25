@@ -1,0 +1,115 @@
+<script>
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting){ e.target.classList.add('is-visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Mobile menu toggle
+  const navToggle = document.getElementById('navToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  if (navToggle && mobileMenu) {
+    navToggle.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', open);
+    });
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    }));
+  }
+
+  // Contact & Social Details
+  const contactEmail = "studywithmimi00@gmail.com";
+  // Replace these URLs with your actual Google Forms / Instagram link when ready
+  const buyNotesFormUrl = "https://forms.google.com"; 
+  const registerClassFormUrl = "https://forms.google.com";
+  const instagramUrl = "https://instagram.com"; 
+
+  // Product Data
+  const products = [
+    {topic:"cell", tag:"Cell Biology", title:"Cell Biology — Complete Notes", desc:"Every cell structure and process, condensed into what's actually examined.", price:"$4", color:"var(--sage-soft)"},
+    {topic:"molecules", tag:"Biological Molecules", title:"Biological Molecules Explained", desc:"Carbohydrates, proteins and lipids — structure, tests, and exam traps.", price:"$4", color:"var(--pink-soft)"},
+    {topic:"cell", tag:"Enzymes", title:"Enzymes — Exam Practice Pack", desc:"Original practice questions on enzyme action, with full worked answers.", price:"$3", color:"var(--lavender-soft)"},
+    {topic:"nutrition", tag:"Plant Nutrition", title:"Plant Nutrition — Full Notes", desc:"Photosynthesis and mineral nutrition, broken into examinable chunks.", price:"$4", color:"var(--sky-soft)"},
+    {topic:"nutrition", tag:"Human Nutrition", title:"Human Nutrition — Full Notes", desc:"Diet, digestion and absorption — clearly mapped to the syllabus.", price:"$4", color:"var(--sage-soft)"},
+    {topic:"transport", tag:"Transport in Plants", title:"Transport in Plants", desc:"Xylem, phloem and transpiration, with labeled diagrams explained simply.", price:"$3", color:"var(--pink-soft)"},
+    {topic:"transport", tag:"Transport in Animals", title:"Transport in Animals", desc:"The heart, blood vessels and blood — structure tied to function.", price:"$3", color:"var(--lavender-soft)"},
+    {topic:"genetics", tag:"Inheritance", title:"Inheritance — Genetic Crosses", desc:"Genetic diagrams and terminology practice, worked step by step.", price:"$4", color:"var(--sky-soft)"},
+    {topic:"genetics", tag:"Variation & Selection", title:"Variation &amp; Selection", desc:"Continuous vs discontinuous variation and natural selection, made simple.", price:"$3", color:"var(--sage-soft)"},
+    {topic:"ecology", tag:"Ecology", title:"Ecology — Complete Notes", desc:"Food chains, energy flow and ecosystems, exam-mapped.", price:"$4", color:"var(--pink-soft)"},
+    {topic:"ecology", tag:"Human Influences", title:"Human Influences on Ecosystems", desc:"Pollution, deforestation and conservation — the case studies examiners ask for.", price:"$3", color:"var(--lavender-soft)"},
+    {topic:"bundle", tag:"Bundle · All Topics", title:"Full Biology Notes Bundle", desc:"All 16 topics in one bundle — the complete revision set.", price:"$18", color:"var(--sky-soft)"}
+  ];
+
+  const grid = document.getElementById('storeGrid');
+  function render(filter){
+    if (!grid) return;
+    grid.innerHTML = '';
+    products.filter(p => filter === 'all' || p.topic === filter).forEach(p => {
+      const card = document.createElement('div');
+      card.className = 'product-card';
+      card.innerHTML = `
+        <div class="product-preview" style="background:${p.color};">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="1.6"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+        </div>
+        <div class="product-body">
+          <span class="product-topic-tag">${p.tag}</span>
+          <h3>${p.title}</h3>
+          <p>${p.desc}</p>
+          <div class="product-footer">
+            <span class="product-price">${p.price}</span>
+            <a href="${buyNotesFormUrl}" target="_blank" class="buy-btn" style="text-decoration:none; text-align:center;">Buy Notes</a>
+          </div>
+        </div>`;
+      grid.appendChild(card);
+    });
+  }
+  render('all');
+
+  document.querySelectorAll('.filter-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      render(chip.dataset.filter);
+    });
+  });
+
+  // Handle Form Submissions (Netlify Forms Integration)
+  function wireForm(formId, statusId){
+    const form = document.getElementById(formId);
+    const status = document.getElementById(statusId);
+    if(!form) return;
+    form.addEventListener('submit', (e) => {
+      // Netlify will handle submission automatically when deployed
+      if(status) status.classList.add('show');
+    });
+  }
+  wireForm('notifyForm', 'notifyStatus');
+  wireForm('footerForm', 'footerStatus');
+
+  // Interactive Student Reviews Handler
+  function handleReviewSubmission(formId, reviewsContainerId) {
+    const form = document.getElementById(formId);
+    const container = document.getElementById(reviewsContainerId);
+    if (!form || !container) return;
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = form.querySelector('[name="studentName"]')?.value || 'Anonymous Student';
+      const text = form.querySelector('[name="reviewText"]')?.value || '';
+      
+      if (text.trim() === '') return;
+
+      const reviewCard = document.createElement('div');
+      reviewCard.className = 'review-card';
+      reviewCard.style.cssText = 'background:#fff; padding:1rem; border-radius:8px; margin-top:1rem; box-shadow:0 2px 4px rgba(0,0,0,0.05);';
+      reviewCard.innerHTML = `<strong>${name}</strong><p style="margin-top:0.5rem;">${text}</p>`;
+
+      container.prepend(reviewCard);
+      form.reset();
+      alert('Thank you for your review!');
+    });
+  }
+  handleReviewSubmission('reviewForm', 'reviewsContainer');
+</script>
